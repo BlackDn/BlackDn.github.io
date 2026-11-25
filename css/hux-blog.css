@@ -33,7 +33,7 @@
 }
 .sidebar-container .tags a:hover,
 .sidebar-container .tags a:active {
-  border-color: #0085a1;
+  /* border-color: #0085a1; */
 }
 .sidebar-container .short-about img {
   width: 80%;
@@ -320,7 +320,7 @@ select {
   -webkit-appearance: none;
   margin-top: 15px;
   color: #337ab7;
-  border-color: #337ab7;
+  /* border-color: #337ab7; */
   padding: 0em 0.4em;
   background: white;
 }
