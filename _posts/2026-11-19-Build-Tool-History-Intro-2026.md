@@ -20,7 +20,7 @@ tags:
 
 ## Build Tool 的由来
 
-在软件开发中，我们编写的代码通常不能直接运行，例如 Java：
+在软件开发中，我们编写的代码通常不能直接运行（我们高级编程语言是这样的），例如 Java：
 
 ```java
 public class Main {
@@ -53,7 +53,7 @@ jar ...
 3. 依赖管理困难：每个人自己手动下载依赖，版本容易混乱。
 4. 构建过程无法复用：相同的命令和操作不断重复，浪费时间且容易出错。
 
-于是构建工具出现了。它们的核心目标非常简单：用配置代替手工操作，让构建过程自动化、标准化和可重复。  
+于是构建工具出现了，它们的核心目标非常简单：用配置代替手工操作，让构建过程自动化、标准化和可重复。  
 **构建工具**不仅仅是把源代码编译成可执行文件的工具。在现代软件项目中，它还可以负责组织任务、管理依赖、运行测试、生成构建产物，并将这些步骤串联成一条自动化工作流。
 
 ## Build Tool 的演进
@@ -135,7 +135,7 @@ Maven 使用 `pom.xml` 描述项目的元数据、依赖、插件和构建配置
 
 #### Gradle：Build as Code
 
-**Gradle** 于 2008 年发布了它的第一个开源版本，旨在结合并超越 Apache Ant 的灵活性以及 Apache Maven 的依赖管理与约定优于配置的特性。它的目标非常明确：
+**Gradle** 于 2008 年发布了它的第一个开源版本，旨在结合并超越 Apache Ant 的灵活性以及 Apache Maven 的依赖管理与约定优于配置的特性。它的目标在于：
 
 > 保留 Maven 的生态，提供更灵活的构建能力。
 
@@ -152,7 +152,7 @@ tasks.register("hello") {
 }
 ```
 
-**Task 任务**是 Gradle 的核心概念，如 `compileJava`，`test`，`jar` 等。Gradle 的构建过程可以根据任务依赖关系形成任务图，即 **Dependency Graph**，再按相应规则执行任务。  
+**Task 任务**是 Gradle 的核心概念，如 `compileJava`，`test`，`jar` 等都可以是一个 Task。Gradle 的构建过程可以根据任务依赖关系形成任务图，即 **Dependency Graph**，再按相应规则执行任务。  
 与 Maven 相比，Gradle 在任务编排和构建逻辑定制方面更加灵活，同时也提供**增量构建**和**构建缓存**等能力。对于没有变化的任务会直接复用历史结果。
 
 相比 XML，**Gradle** 脚本本身就是代码，因此可以处理条件判断，循环，封装函数等复杂逻辑。  
@@ -180,7 +180,7 @@ JavaScript 原本只能运行在浏览器，通过浏览器提供的 **JavaScrip
 但是，浏览器中的 JavaScript 受到安全沙箱限制，不能像普通后端程序一样自由访问本地文件系统或创建、管理操作系统进程。
 
 2009 年，Ryan Dahl 发布了 **Node.js**。    
-**Node.js** 是一个基于 V8 的 **JavaScript Runtime Environment（JS 运行时环境）**，它让 JavaScript 能够脱离浏览器运行，并提供文件系统（File System）、网络通信（HTTP）、进程管理（Process）等能力。  
+**Node.js** 是一个基于 V8 的 **JavaScript Runtime Environment（JRE，JS 运行时环境）**，它让 JavaScript 能够脱离浏览器运行，并提供文件系统（File System）、网络通信（HTTP）、进程管理（Process）等能力。  
 这带来了一个重要变化：JavaScript 不再只能用于浏览器端开发，也可以用于服务端程序、命令行工具以及开发工具链。
 
 > Node.js 让 JavaScript 不再只是浏览器语言，而成为一门通用开发语言。
@@ -236,9 +236,7 @@ npm run build
 这个打包的过程称为 **Bundling**，而打包的结果称为 **Bundle**，负责完成这个过程的工具叫作 **Bundler（模块打包工具）**。
 
 ```
-500 个 JS 文件
-↓
-bundle.js
+500 个 JS 文件 -> bundle.js
 ```
 
 Bundle 的主要作用是将模块及其依赖组织成适合浏览器加载的资源。现代 Bundler 通常还会结合 **Tree Shaking**、**Code Splitting** 和 **Minification** 等优化手段，减少无用代码和资源体积，改善应用加载性能。
@@ -284,8 +282,6 @@ Webpack 传统的开发模式通常需要在启动开发服务器之前，对整
 - **Prod 生产阶段**：早期默认采用预配置的 Rollup 进行打包优化，后期逐步向基于 Rust 的 Rolldown 演进，以统一开发与生产环境的构建体验，生成适合部署的静态资源。
 
 虽然开发阶段采用 No-Bundle，但**生产环境**仍然需要进行打包优化。避免直接部署大量相互依赖的独立模块，产生的网络请求及加载开销。Vite 会通过 Bundling、Tree Shaking、Code Splitting 和 Minification 等方式，生成适合部署的静态资源。
-
-在底层实现上，Vite 最初采用 esbuild 进行依赖预构建，使用 Rollup 进行生产构建。随着工具链的发展，Vite 8 开始采用基于 Rust 的 Rolldown 作为核心打包工具，并结合 Oxc 处理代码解析、转换和压缩，进一步统一开发与生产环境的构建能力。
 
 相比传统 Bundler，Vite 更加注重开发体验，通过利用现代浏览器能力和更快的底层工具链，降低前端工程化的配置与维护成本。
 
