@@ -12,11 +12,11 @@ tags:
 
 > "心似白云常自在，意如流水任东西"
 
-# HarmonyOS：初识UIAbility
+# HarmonyOS：初识 UIAbility
 ## 前言
 
 **UIAbility** 在 **HarmonyOS** 开发中有非常重要的地位，所以单独拎出来放一篇。  
-话虽如此这篇仍是处于理论阶段。  
+话虽如此这篇仍是处于理论阶段，算是承接上一篇的 [Harmony 简介](../2025-03-08-HarmonyOS-Framwork-Intro-2025)了。  
 之后应该会进入实践阶段，上手用 `ArkTS` 写代码咯
 
 ## UIAbility 简介

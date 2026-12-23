@@ -15,10 +15,15 @@ tags:
 
 # HarmonyOS：ArkUI 框架 Part 1 - 组件和生命周期
 
-
 ## 前言
 
-之前我们介绍了ArkTS 语言以及 HarmonyOS 相关的一些理论知识，现在开始 ArkUI 框架，进入到实操阶段。  
+之前我们介绍了ArkTS 语言以及 HarmonyOS 相关的一些理论知识：  
+
+- [HarmonyOS：ArkTS 语言基础](../2025-03-06-HarmonyOS-ArkTS-Intro-2025)
+- [HarmonyOS：鸿蒙简介及其应用程序框架](../2025-03-08-HarmonyOS-Framwork-Intro-2025)
+- [HarmonyOS：初识 UIAbility](../2025-03-09-HarmonyOS-UIAbility-Intro-2025)
+
+现在开始 ArkUI 框架，进入到实操阶段。   
 HarmonyOS 开发用的 `IDE` 是**DevEco Studio**，自己去下载安装一个就好。   
 关于这个 IDE 的介绍和使用就不提了，可以自己去找资料看看，官方也挺多的。
 

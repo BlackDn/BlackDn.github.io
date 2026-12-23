@@ -16,7 +16,7 @@ tags:
 # HarmonyOS：鸿蒙简介及其应用程序框架
 ## 前言
 
-其实这一篇和上一篇的 ArkTS 是一起写的  
+其实这一篇和上一篇的 [ArkTS 基础](../2025-03-06-HarmonyOS-ArkTS-Intro-2025) 是一起写的  
 但是放一起感觉太多了，所以还是拆开吧   
 还能再水一篇，真好=v=
 
@@ -256,7 +256,7 @@ Library类型的Module分为**Static静态**和**Shared动态**两种类型，�
 
 在应用签名、云端分发、端侧安装时，都是以HAP/HSP为单位进行签名、分发和安装的。
 
-
+下一篇我们进一步认识一下 HarmonyOS 的关键：[UIAbility](../2025-03-09-HarmonyOS-UIAbility-Intro-2025)
 
 ## 参考
 

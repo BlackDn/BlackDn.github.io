@@ -293,6 +293,8 @@ import('./Person').then((obj: ESObject) => {
 
 动态导入支持条件延迟加载，支持部分反射功能，合理使用能提高加载速度。
 
+对 ArkTS 初步掌握后，接下来就可以进入 [HarmonyOS](../2025-03-08-HarmonyOS-Framwork-Intro-2025) 的开发啦
+
 ## 参考
 
 1. [学习ArkTS语言](https://developer.huawei.com/consumer/cn/doc/harmonyos-guides/learning-arkts)
