@@ -258,6 +258,12 @@ body {
   color: #404040;
   overflow-x: hidden;
 }
+
+/* Hide the browser focus ring after mouse/touch clicks while keeping it for
+   keyboard navigation. */
+:focus:not(:focus-visible) {
+  outline: none !important;
+}
 p {
   margin: 30px 0;
 }

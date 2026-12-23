@@ -35,6 +35,13 @@
   <link rel="stylesheet" type="text/css" href="{{ "/css/hux-blog.min.css" | prepend: site.baseurl
   }}">
 
+  <!-- Do not show a focus ring after mouse/touch clicks; keep it for keyboard navigation. -->
+  <style>
+    :focus:not(:focus-visible) {
+      outline: none !important;
+    }
+  </style>
+
   <!-- Pygments Github CSS -->
   <link rel="stylesheet" type="text/css" href="{{ "/css/syntax.css" | prepend: site.baseurl }}">
 
