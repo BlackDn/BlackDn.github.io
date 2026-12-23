@@ -30,6 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // 粒子数组
   let particles = [];
+  let animationFrameId = null;
 
   class Particle {
     constructor(x, y, color) {
@@ -73,9 +74,29 @@ document.addEventListener("DOMContentLoaded", () => {
       p.update();
       p.draw(ctx);
     });
-    requestAnimationFrame(animate);
+    animationFrameId = requestAnimationFrame(animate);
   }
-  animate();
+
+  function startAnimation() {
+    if (animationFrameId === null) {
+      animate();
+    }
+  }
+
+  function clearAnimation() {
+    if (animationFrameId !== null) {
+      cancelAnimationFrame(animationFrameId);
+      animationFrameId = null;
+    }
+    particles = [];
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+
+  // 页面离开或进入浏览器返回缓存时，清除未完成的烟花动画。
+  window.addEventListener("pagehide", clearAnimation);
+  window.addEventListener("pageshow", startAnimation);
+
+  startAnimation();
 
   console.log("🎆 Fireworks initialized!");
 });
