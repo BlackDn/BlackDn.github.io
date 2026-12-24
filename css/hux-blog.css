@@ -1256,3 +1256,7 @@ img::-moz-selection {
   font-size: xx-large;
 }
 /* back to top button style end */
+
+.giscus-comments {
+  margin: 48px 0 32px;
+}
