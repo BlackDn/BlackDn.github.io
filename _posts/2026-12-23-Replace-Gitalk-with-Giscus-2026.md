@@ -18,7 +18,7 @@ tags:
 ## 前言
 
 还记得我们之前给博客添加了 **Gitalk** 的评论系统嘛： [博客优化：添加 Gitalk 评论](../2025-09-05-Blog-Gitalk-Comment-2025)  
-但是使用 Gitalk 有几个痛点，比如要把 OAuth token 明文存放在 config 文件中；比如要手动进入文章页触发 Issue 评论（虽然这点通过 GitHub Action 自动化解决了）  
+但是使用 Gitalk 有几个痛点，比如要把GitHub OAuth App 的 `clientSecret` 暴露在前端 `config` 配置中；比如要手动进入文章页触发 Issue 评论（虽然这点通过 GitHub Action 自动化解决了）  
 思来想去还是打算改用 Giscus，依旧开源，依旧免费  
 本文就介绍一下 **Giscus** 以及从 Gitalk 迁移的注意事项。
 
@@ -88,10 +88,10 @@ tags:
 
 ```html
 <script src="https://giscus.app/client.js"
-        data-repo="BlackDn/Blog-Comment-Repo"
-        data-repo-id="R_kgDOLeeg3Q"
-        data-category="Blog Comments"
-        data-category-id="DIC_kwDOLeeg3c4DOFCL"
+        data-repo="[仓库名]"
+        data-repo-id="[仓库 ID，会自动获取]"
+        data-category="[分类名，如 Announcements]"
+        data-category-id="[分类 ID，会自动获取]"
         data-mapping="pathname"
         data-strict="0"
         data-reactions-enabled="1"
@@ -125,7 +125,7 @@ tags:
 
 ![Convert to Discussion](https://s41.ax1x.com/2026/12/25/pukUsKJ.png)
 
-因为我们之前配置选的是 `path`，即通过文章页面的相对路径名来实现文章和评论的映射绑定，所以要确保 Discussion 的标题和文章路径名一致。  
+因为我们之前配置选的是 `pathname`，即通过文章页面的相对路径名来实现文章和评论的映射绑定，所以要确保 Discussion 的标题和文章路径名一致。  
 比如 `https://blackdn.github.io/2026-09-16-LLM-Structured-Outputs-2026/` 文章对应的 Discussion 标题为 `2026-09-16-LLM-Structured-Outputs-2026/ `
 
 ![Discussion Title](https://s41.ax1x.com/2026/12/25/pukUDv4.png)
@@ -133,14 +133,7 @@ tags:
 
 ## Giscus 加载评论区
 
-在页面加载的时候，通过我们的配置，Giscus 客户端会在对应位置创建一个独立的 `iframe` 容器，并加载自己的前端应用，对应  `https://giscus.app/_next/static/chunks/framework-xxxx.js` 的 `GET` 方法。  
-随后会通过 API 获取对应的 **GitHub Discussion**，比如：
-
-```
-https://giscus.app/api/discussions?repo=BlackDn%2FBlog-Comment-Repo&term=2026-09-16-LLM-Structured-Outputs-2026%2F&category=Blog+Comments&number=0&strict=false&last=15
-```
-
-因为 Discussion 所在的仓库时 public 的，因此可以直接获取其内容。甚至可以在 Terminal 直接 curl 上述 url。  
+在页面加载的时候，通过我们的配置，Giscus 客户端会在对应位置创建一个独立的 `iframe` 容器，并加载自己的前端应用。随后会通过 API 获取对应的 **GitHub Discussion**，因为 Discussion 所在的仓库时 public 的，因此可以直接获取其内容。
 
 也是因此，Giscus 评论区依赖外部的 Giscus 服务，因此正常加载需要满足两个条件：
 
